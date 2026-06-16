@@ -42,13 +42,16 @@ static inline float vec2f_magnitude(Vec2f v1) {
 }
 
 // Returns Magnitude Square of a Vector2f
-static inline float vec2f_magnitude_square(Vec2f v1) {
+static inline float vec2f_magnitude_squared(Vec2f v1) {
     return vec2f_dotprod(v1, v1);
 }
 
 // Returns Normalized Vector of a Vector2f
 static inline Vec2f vec2f_normalize(Vec2f v1) {
     float mag = vec2f_magnitude(v1);
+
+    if (mag == 0)
+        return (Vec2f){0, 0}; // Return the 0 vector
 
     return (Vec2f){
         v1.x / mag, v1.y / mag};
@@ -117,6 +120,9 @@ static inline float vec3f_magnitude_squared(Vec3f v1) {
 // Returns Normalized Vector of a Vector3f
 static inline Vec3f vec3f_normalize(Vec3f v1) {
     float mag = vec3f_magnitude(v1);
+
+    if (mag == 0)
+        return (Vec3f){0, 0, 0}; // Return the 0 vector
     return (Vec3f){
         v1.x / mag, v1.y / mag, v1.z / mag};
 }
@@ -125,6 +131,72 @@ static inline Vec3f vec3f_normalize(Vec3f v1) {
 static inline Vec3f vec3f_scale(Vec3f v1, float scalar) {
     return (Vec3f){
         v1.x * scalar, v1.y * scalar, v1.z * scalar};
+}
+
+/*
+  Vector4f Struct Definition + Vector4f Functions
+*/
+
+/*
+  4D Vectors - 12 Bytes
+  Mostly Used as a Homogenous Coordinates
+*/
+typedef struct {
+    float x, y, z, w;
+} Vec4f;
+
+// Returns a Vector4f
+static inline Vec4f vec4f_create(float x, float y, float z, float w) {
+    return (Vec4f){x, y, z, w};
+}
+
+// Returns Sum of two Vector4f
+static inline Vec4f vec4f_add(Vec4f v1, Vec4f v2) {
+    return (Vec4f){
+        v1.x + v2.x,
+        v1.y + v2.y,
+        v1.z + v2.z,
+        v1.w + v2.w};
+}
+
+// Returns Difference of two Vector4f
+static inline Vec4f vec4f_sub(Vec4f v1, Vec4f v2) {
+    return (Vec4f){
+        v1.x + v2.x,
+        v1.y + v2.y,
+        v1.z + v2.z,
+        v1.w + v2.w};
+}
+
+// Returns Dot Product of two Vector4f
+static inline float vec4f_dotprod(Vec4f v1, Vec4f v2) {
+    return (v1.x * v2.x) + (v1.y * v2.y) + (v1.z * v2.z) + (v1.w * v2.w);
+}
+
+// Returns Magnitude of a Vector4f
+static inline float vec4f_magnitude(Vec4f v1) {
+    return sqrtf(vec4f_dotprod(v1, v1));
+}
+
+// Returns Magnitude Squared of a Vector4f
+static inline float vec4f_magnitude_squared(Vec4f v1) {
+    return vec4f_dotprod(v1, v1);
+}
+
+// Returns a Normalized Vector4f
+static inline Vec4f vec4f_normalize(Vec4f v1) {
+    float mag = vec4f_magnitude(v1);
+    if (mag == 0)
+        return (Vec4f){0, 0, 0, 0}; // Returns 0 Vector
+                                    //
+    return (Vec4f){
+        v1.x / mag, v1.y / mag, v1.z / mag, v1.w / mag};
+}
+
+// Returns a Scaled Vector4f
+static inline Vec4f vec4f_scale(Vec4f v1, float scalar) {
+    return (Vec4f){
+        v1.x * scalar, v1.y * scalar, v1.z * scalar, v1.w * scalar};
 }
 
 #endif
