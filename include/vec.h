@@ -204,4 +204,9 @@ static inline Vec3f vec4f_xyz(Vec4f v) {
     return (Vec3f){v.x, v.y, v.z};
 }
 
+// Converts Vector4f (Clip Space Point) into Vector3f (Normalized Device Coordinates)
+static inline Vec3f vec4f_perspective_divide(Vec4f v) {
+    return (Vec3f){v.x / v.w, v.y / v.w, v.z / v.w};
+}
+
 #endif

@@ -60,9 +60,11 @@ static inline Mat4 mat4_translation_matrix(float x, float y, float z) {
          {0, 0, 0, 1}}};
 }
 
+#define PI 3.14159265358979323846
+
 // Convert Degrees to Radians
 static inline float degrees_to_radians(float degrees) {
-    return (M_PI / 180) * degrees;
+    return (PI / 180) * degrees;
 }
 
 // Gives a rotation matrix along x-axis
@@ -110,14 +112,14 @@ static inline Mat4 mat4_scaling(float x_factor, float y_factor, float z_factor) 
 */
 static inline Mat4 mat4_perspective(float fov, float aspect_ratio, float near, float far) {
     float f = 1.0f / tanf(fov / 2.0f);
+    float nf = 1.0f / (near - far);
 
     return (Mat4){
         {{f / aspect_ratio, 0, 0, 0},
          {0, f, 0, 0},
-         {0, 0, (far + near) / (near - far), -1},
-         {0, 0, (2 * far * near) / (near - far), 0}}};
+         {0, 0, (far + near) * nf, (2 * far * near) * nf},
+         {0, 0, -1, 0}}};
 }
-
 /*
   Returns a View Matrix
   - Position: Camera Location in World Space
@@ -125,22 +127,20 @@ static inline Mat4 mat4_perspective(float fov, float aspect_ratio, float near, f
   - Up: Up Direction for camera
 */
 static inline Mat4 mat4_view(Vec3f position, Vec3f forward, Vec3f up) {
-    // right = forward × up
     Vec3f right = vec3f_crossprod(forward, up);
     right = vec3f_normalize(right);
 
-    // up = right × forward (recalculate for orthogonality)
     up = vec3f_crossprod(right, forward);
     up = vec3f_normalize(up);
 
-    // Build view matrix
+    Vec3f neg_forward = vec3f_scale(forward, -1.0f);
+
     Mat4 result = {
         {{right.x, right.y, right.z, -vec3f_dotprod(right, position)},
          {up.x, up.y, up.z, -vec3f_dotprod(up, position)},
-         {-forward.x, -forward.y, -forward.z, vec3f_dotprod(forward, position)},
+         {neg_forward.x, neg_forward.y, neg_forward.z, -vec3f_dotprod(neg_forward, position)},
          {0, 0, 0, 1}}};
 
     return result;
 }
-
 #endif
