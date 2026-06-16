@@ -199,4 +199,9 @@ static inline Vec4f vec4f_scale(Vec4f v1, float scalar) {
         v1.x * scalar, v1.y * scalar, v1.z * scalar, v1.w * scalar};
 }
 
+// Converts a Vector4f into Vector3f by eliminating w component
+static inline Vec3f vec4f_xyz(Vec4f v) {
+    return (Vec3f){v.x, v.y, v.z};
+}
+
 #endif
