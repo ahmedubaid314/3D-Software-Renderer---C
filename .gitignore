@@ -1,0 +1,6 @@
+build/
+renderer
+*.o
+*.a
+*.so
+.DS_Store
