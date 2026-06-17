@@ -19,7 +19,7 @@ Mat4 camera_get_view_matrix(Camera *camera) {
 */
 
 //
-Vec2f project3D(Vec3f vertex, Camera *camera, Mat4 model, Mat4 projection, float width, float height) {
+ProjectedVertex project3D(Vec3f vertex, Camera *camera, Mat4 model, Mat4 projection, float width, float height) {
 
     // Transfrom vertex from model coordinates to world coordinates
     Vec4f vertex_world = mat4_multiply_vec3(&model, vertex);
@@ -34,7 +34,10 @@ Vec2f project3D(Vec3f vertex, Camera *camera, Mat4 model, Mat4 projection, float
 
     Vec3f vertex_ndc = vec4f_perspective_divide(vertex_projected);
 
-    return (Vec2f){
-        (vertex_ndc.x + 1) * width / 2,
-        (1 - vertex_ndc.y) * height / 2};
+    return (ProjectedVertex){
+        .vertex = {
+            (vertex_ndc.x + 1) * width / 2,
+            (1 - vertex_ndc.y) * height / 2},
+        .depth = vertex_view.z,
+        .clip_w = vertex_projected.w};
 }

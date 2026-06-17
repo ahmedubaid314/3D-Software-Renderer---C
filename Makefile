@@ -1,6 +1,6 @@
 CC = gcc
 CFLAGS = -Wall -Wextra -std=c99 -O2
-LDFLAGS = -lSDL2 -lm
+LDFLAGS = -lSDL2 -lm -lSDL2_ttf
 
 SRC_DIR = src
 INCLUDE_DIR = include

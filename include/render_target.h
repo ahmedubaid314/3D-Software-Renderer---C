@@ -1,6 +1,7 @@
 #ifndef RENDER_TARGET_H
 #define RENDER_TARGET_H
 
+#include <float.h>
 #include <stdint.h>
 
 // Output Surface of Renderer
@@ -8,6 +9,7 @@ typedef struct {
     int width;
     int height;
     uint32_t *color_buffer;
+    float *depth_buffer;
 
 } RenderTarget;
 
