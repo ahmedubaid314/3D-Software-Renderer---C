@@ -25,7 +25,7 @@ typedef struct {
 } Mesh;
 
 // Returns a Heap Allocated Mesh from a OBJ File. Caller's Responsibility to Free Memory
-Mesh mesh_load_OBJ(const char *path);
+Mesh *mesh_load_OBJ(const char *path);
 
 // Properly Frees a mesh
 void mesh_free(Mesh *mesh);
