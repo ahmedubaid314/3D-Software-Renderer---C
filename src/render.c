@@ -27,7 +27,6 @@ void render_mesh(RenderTarget *target, Mesh *mesh, Camera *camera, Mat4 model_tr
 
     for (int i = 0; i < mesh->num_vertices; i++) {
         screen_vertices[i] = project3D(mesh->vertices[i], camera, model_transform, projection_matrix, target->width, target->height);
-        printf("Screen Vertex %d: (%f, %f)\n", i + 1, screen_vertices[i].vertex.x, screen_vertices[i].vertex.y);
     }
 
     uint32_t colors[] = {COLOR_RED, COLOR_GREEN, COLOR_BLUE, COLOR_YELLOW, COLOR_CYAN, COLOR_ORANGE, COLOR_ORANGE};

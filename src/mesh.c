@@ -66,15 +66,20 @@ Mesh *mesh_load_OBJ(const char *path) {
                 int values[4];
                 sscanf(line_copy, "f %d %d %d %d", &values[0], &values[1], &values[2], &values[3]);
 
+                // 1 2 3
                 mesh->triangles[i_triangle].v0 = values[0] - 1;
                 mesh->triangles[i_triangle].v1 = values[1] - 1;
                 mesh->triangles[i_triangle].v2 = values[2] - 1;
 
                 i_triangle++;
 
-                mesh->triangles[i_triangle].v0 = values[0] - 1;
-                mesh->triangles[i_triangle].v1 = values[2] - 1;
-                mesh->triangles[i_triangle].v2 = values[3] - 1;
+                // mesh->triangles[i_triangle].v0 = values[0] - 1;
+                // mesh->triangles[i_triangle].v1 = values[2] - 1;
+                // mesh->triangles[i_triangle].v2 = values[3] - 1;
+
+                mesh->triangles[i_triangle].v0 = values[2] - 1;
+                mesh->triangles[i_triangle].v1 = values[3] - 1;
+                mesh->triangles[i_triangle].v2 = values[0] - 1;
 
                 i_triangle++;
 

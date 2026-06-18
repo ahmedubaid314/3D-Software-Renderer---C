@@ -143,4 +143,9 @@ static inline Mat4 mat4_view(Vec3f position, Vec3f forward, Vec3f up) {
 
     return result;
 }
+
+// Applies the provided transform to the base matrix - Use to chain transforms together for scene objects
+static inline void mat4_apply(Mat4 *base, const Mat4 *transform) {
+}
+
 #endif

@@ -38,13 +38,13 @@ int main() {
     SDL_Color textColor = {255, 255, 255, 255};
     RenderTarget *target = rendertarget_create(SCREEN_WIDTH, SCREEN_HEIGHT);
     Camera camera = {
-        .position = {0, 0, 5},
+        .position = {0, 0, 7},
         .forward = {0, 0, -1},
         .up = {0, 1, 0}};
     float fov = degrees_to_radians(45.0f);
     float aspect = (float)SCREEN_WIDTH / (float)SCREEN_HEIGHT;
     Mat4 projection = mat4_perspective(fov, aspect, 0.1f, 1000.0f);
-    Mesh *mesh = mesh_load_OBJ("./assets/models/Suzanne_monkey.obj");
+    Mesh *mesh = mesh_load_OBJ("./assets/models/triangle.obj");
     float rotation = 0.0f;
     int running = 1;
     SDL_Event event;
@@ -59,8 +59,7 @@ int main() {
             }
         }
         rendertarget_clear(target, COLOR_BLACK);
-        Mat4 model = mat4_rotation_y(rotation);
-        rotation += 0.02f;
+        Mat4 model = mat4_rotation_y(PI);
         render_mesh(target, mesh, &camera, model, projection);
         SDL_Texture *texture = SDL_CreateTexture(renderer, SDL_PIXELFORMAT_RGBA8888, SDL_TEXTUREACCESS_STATIC, SCREEN_WIDTH, SCREEN_HEIGHT);
         SDL_UpdateTexture(texture, NULL, target->color_buffer, SCREEN_WIDTH * sizeof(uint32_t));

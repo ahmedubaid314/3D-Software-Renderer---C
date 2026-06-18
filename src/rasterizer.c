@@ -1,6 +1,10 @@
 #include "../include/rasterizer.h"
+#include <stdio.h>
 
 void rasterize_triangle(RenderTarget *target, ProjectedVertex vA, ProjectedVertex vB, ProjectedVertex vC, uint32_t color) {
+
+    float area = edge_function(vA.vertex, vB.vertex, vC.vertex);
+    printf("A (%f, %f), B (%f, %f), C (%f, %f) Area = %f\n", vA.vertex.x, vA.vertex.y, vB.vertex.x, vB.vertex.y, vC.vertex.x, vC.vertex.y, area);
 
     if (edge_function(vA.vertex, vB.vertex, vC.vertex) < 0)
         return;
