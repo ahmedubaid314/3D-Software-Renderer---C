@@ -19,7 +19,7 @@ static inline Mat4 mat4_get_identity() {
 }
 
 // Returns product of 2 Mat4 Matrices in result parameter
-void mat4_multiply_mat4(const Mat4 *m1, const Mat4 *m2, Mat4 *result);
+Mat4 mat4_multiply_mat4(const Mat4 *m1, const Mat4 *m2);
 
 // Returns sum of 2 Mat4 Matrices in result parameter
 void mat4_add(const Mat4 *m1, const Mat4 *m2, Mat4 *result);
@@ -117,8 +117,9 @@ static inline Mat4 mat4_perspective(float fov, float aspect_ratio, float near, f
     return (Mat4){
         {{f / aspect_ratio, 0, 0, 0},
          {0, f, 0, 0},
-         {0, 0, (far + near) * nf, (2 * far * near) * nf},
-         {0, 0, -1, 0}}};
+         {0, 0, -1, 0},
+
+         {0, 0, (far + near) * nf, (2 * far * near) * nf}}};
 }
 /*
   Returns a View Matrix
@@ -146,6 +147,7 @@ static inline Mat4 mat4_view(Vec3f position, Vec3f forward, Vec3f up) {
 
 // Applies the provided transform to the base matrix - Use to chain transforms together for scene objects
 static inline void mat4_apply(Mat4 *base, const Mat4 *transform) {
+    *base = mat4_multiply_mat4(base, transform);
 }
 
 #endif

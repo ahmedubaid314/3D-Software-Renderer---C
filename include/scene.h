@@ -5,7 +5,12 @@
 #include "camera.h"
 #include "mat.h"
 #include "mesh.h"
+#include "render.h"
 #include "render_target.h"
+
+#include <SDL2/SDL.h>
+#include <SDL2/SDL_ttf.h>
+#define FONT_SIZE 24
 
 /*
     Represnets an object in a scene
@@ -24,6 +29,11 @@ SceneObject *sceneobject_create(Mesh *mesh, Mat4 *initial, Mat4 *delta);
 // Allows to change an existing scene object's delta matrix
 void sceneobject_delta(SceneObject *object, Mat4 *delta);
 
+// Releases Memory for a Scene Object. Note induvidual memory for meshes must be manually cleared
+void sceneobject_free(SceneObject *object);
+
+#define INITIAL_SCENE_OBJECTS 10
+
 // Represents a scene that is to be rendered
 typedef struct {
     SceneObject **objects;
@@ -31,6 +41,7 @@ typedef struct {
     Camera *camera;
 
     int num_objects;
+    int max_scene_objects;
 
 } Scene;
 

@@ -73,14 +73,14 @@ Mesh *mesh_load_OBJ(const char *path) {
 
                 i_triangle++;
 
-                // mesh->triangles[i_triangle].v0 = values[0] - 1;
-                // mesh->triangles[i_triangle].v1 = values[2] - 1;
-                // mesh->triangles[i_triangle].v2 = values[3] - 1;
+                mesh->triangles[i_triangle].v0 = values[0] - 1;
+                mesh->triangles[i_triangle].v1 = values[2] - 1;
+                mesh->triangles[i_triangle].v2 = values[3] - 1;
 
-                mesh->triangles[i_triangle].v0 = values[2] - 1;
-                mesh->triangles[i_triangle].v1 = values[3] - 1;
-                mesh->triangles[i_triangle].v2 = values[0] - 1;
-
+                // mesh->triangles[i_triangle].v0 = values[2] - 1;
+                // mesh->triangles[i_triangle].v1 = values[3] - 1;
+                // mesh->triangles[i_triangle].v2 = values[0] - 1;
+                //
                 i_triangle++;
 
             } else if (count == 3) {

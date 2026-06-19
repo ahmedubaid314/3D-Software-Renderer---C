@@ -1,4 +1,5 @@
 #include "../include/camera.h"
+#include <stdio.h>
 
 Mat4 camera_get_view_matrix(Camera *camera) {
     return mat4_view(camera->position, camera->forward, camera->up);
@@ -39,5 +40,5 @@ ProjectedVertex project3D(Vec3f vertex, Camera *camera, Mat4 model, Mat4 project
             (vertex_ndc.x + 1) * width / 2,
             (1 - vertex_ndc.y) * height / 2},
         .depth = vertex_view.z,
-        .clip_w = vertex_projected.w};
+        .clip_w = -vertex_projected.w};
 }
