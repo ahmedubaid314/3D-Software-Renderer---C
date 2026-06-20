@@ -27,9 +27,9 @@ void rasterize_triangle(RenderTarget *target, ProjectedVertex vA, ProjectedVerte
             if (w1 >= 0 && w2 >= 0 && w0 >= 0) {
                 // P is inside Triangle
 
-                float corrected_depth_a = vA.depth / vA.clip_w;
-                float corrected_depth_b = vB.depth / vB.clip_w;
-                float corrected_depth_c = vC.depth / vC.clip_w;
+                float corrected_depth_a = vA.depth;
+                float corrected_depth_b = vB.depth;
+                float corrected_depth_c = vC.depth;
 
                 float correction = w0 / vA.clip_w + w1 / vB.clip_w + w2 / vC.clip_w;
                 float cw0 = (w0 / vA.clip_w) / correction;
