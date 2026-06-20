@@ -21,7 +21,7 @@ void rendertarget_clear(RenderTarget *target, uint32_t color) {
     }
 }
 
-void render_mesh(RenderTarget *target, Mesh *mesh, Camera *camera, Mat4 model_transform, Mat4 projection_matrix) {
+void render_mesh(RenderTarget *target, Mesh *mesh, Texture *texture, Camera *camera, Mat4 model_transform, Mat4 projection_matrix) {
 
     ProjectedVertex *screen_vertices = (ProjectedVertex *)malloc(sizeof(ProjectedVertex) * mesh->num_vertices);
 
@@ -32,7 +32,7 @@ void render_mesh(RenderTarget *target, Mesh *mesh, Camera *camera, Mat4 model_tr
     uint32_t colors[] = {COLOR_RED, COLOR_GREEN, COLOR_BLUE, COLOR_YELLOW, COLOR_CYAN, COLOR_ORANGE, COLOR_ORANGE};
 
     for (int i = 0; i < mesh->num_triangles; i++) {
-        rasterize_triangle(target, screen_vertices[mesh->triangles[i].v0], screen_vertices[mesh->triangles[i].v1], screen_vertices[mesh->triangles[i].v2], colors[i % 6]);
+        rasterize_triangle(target, screen_vertices[mesh->triangles[i].v0], screen_vertices[mesh->triangles[i].v1], screen_vertices[mesh->triangles[i].v2], texture, mesh->texture_points[mesh->triangles[i].t0], mesh->texture_points[mesh->triangles[i].t1], mesh->texture_points[mesh->triangles[i].t2], colors[i % 6]);
     }
 }
 

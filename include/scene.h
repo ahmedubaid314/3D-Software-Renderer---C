@@ -7,6 +7,7 @@
 #include "mesh.h"
 #include "render.h"
 #include "render_target.h"
+#include "texture.h"
 
 #include <SDL2/SDL.h>
 #include <SDL2/SDL_ttf.h>
@@ -19,12 +20,14 @@
 */
 typedef struct {
     Mesh *mesh;
+    Texture *texture;
+
     Mat4 *initial;
     Mat4 *delta;
 } SceneObject;
 
 // Creates a Scene object
-SceneObject *sceneobject_create(Mesh *mesh, Mat4 *initial, Mat4 *delta);
+SceneObject *sceneobject_create(Mesh *mesh, Texture *texture, Mat4 *initial, Mat4 *delta);
 
 // Allows to change an existing scene object's delta matrix
 void sceneobject_delta(SceneObject *object, Mat4 *delta);

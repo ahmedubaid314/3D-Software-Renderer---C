@@ -6,10 +6,11 @@
     Scene Object
 */
 
-SceneObject *sceneobject_create(Mesh *mesh, Mat4 *initial, Mat4 *delta) {
+SceneObject *sceneobject_create(Mesh *mesh, Texture *texture, Mat4 *initial, Mat4 *delta) {
     SceneObject *object = (SceneObject *)malloc(sizeof(SceneObject));
 
     object->mesh = mesh;
+    object->texture = texture;
     object->initial = initial;
     object->delta = delta;
 
@@ -124,7 +125,7 @@ void scene_render(Scene *scene, const int FPS, const int DEBUG_MODE) {
             // Apply delta transform each frame
             *obj->initial = mat4_multiply_mat4(obj->initial, obj->delta);
 
-            render_mesh(scene->render_target, obj->mesh, scene->camera, *obj->initial, projection);
+            render_mesh(scene->render_target, obj->mesh, obj->texture, scene->camera, *obj->initial, projection);
         }
 
         // Copy to SDL texture

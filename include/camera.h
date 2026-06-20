@@ -12,6 +12,7 @@ typedef struct {
 
 typedef struct {
     Vec2f vertex;
+    Vec2f texture_coordinate;
     float depth;
     float clip_w;
 } ProjectedVertex;

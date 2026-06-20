@@ -1,5 +1,4 @@
 #include "../include/camera.h"
-#include <stdio.h>
 
 Mat4 camera_get_view_matrix(Camera *camera) {
     return mat4_view(camera->position, camera->forward, camera->up);

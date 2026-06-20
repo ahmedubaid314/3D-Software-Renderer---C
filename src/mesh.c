@@ -66,7 +66,6 @@ Mesh *mesh_load_OBJ(const char *path) {
             char line_copy[256];
             strcpy(line_copy, line);
 
-            int count = 0;
             char *token = strtok(line, " ");
             token = strtok(NULL, " ");
 

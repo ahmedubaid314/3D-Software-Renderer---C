@@ -2,11 +2,13 @@
 #define RASTERIZER_H
 
 #include "camera.h"
+#include "mesh.h"
 #include "render_target.h"
+#include "texture.h"
 #include "vec.h"
 
 // Rasterizes a Triangle onto the color buffer - Using Baycentric Coordinates
-void rasterize_triangle(RenderTarget *target, ProjectedVertex vA, ProjectedVertex vB, ProjectedVertex vC, uint32_t color);
+void rasterize_triangle(RenderTarget *target, ProjectedVertex vA, ProjectedVertex vB, ProjectedVertex vC, Texture *texture, TextureCoordinate t0, TextureCoordinate t1, TextureCoordinate t2, uint32_t color);
 
 // Magic Cramers Method - https://gamedev.stackexchange.com/questions/23743/whats-the-most-efficient-way-to-find-barycentric-coordinates
 static inline void baycentric_compute_weights(Vec2f p, Vec2f a, Vec2f b, Vec2f c, float *w0, float *w1, float *w2) {

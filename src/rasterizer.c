@@ -1,9 +1,9 @@
 #include "../include/rasterizer.h"
 
-void rasterize_triangle(RenderTarget *target, ProjectedVertex vA, ProjectedVertex vB, ProjectedVertex vC, uint32_t color) {
-    //
-    // if (edge_function(vA.vertex, vB.vertex, vC.vertex) < 0)
-    //     return;
+void rasterize_triangle(RenderTarget *target, ProjectedVertex vA, ProjectedVertex vB, ProjectedVertex vC, Texture *texture, TextureCoordinate t0, TextureCoordinate t1, TextureCoordinate t2, uint32_t color) {
+
+    if (edge_function(vA.vertex, vB.vertex, vC.vertex) < 0)
+        return;
 
     int MIN_X = floorf(fmin(fmin(vA.vertex.x, vB.vertex.x), vC.vertex.x)); // returns minimum x
     int MIN_Y = floorf(fmin(fmin(vA.vertex.y, vB.vertex.y), vC.vertex.y)); // returns minimum y
@@ -35,6 +35,19 @@ void rasterize_triangle(RenderTarget *target, ProjectedVertex vA, ProjectedVerte
                 float cw0 = (w0 / vA.clip_w) / correction;
                 float cw1 = (w1 / vB.clip_w) / correction;
                 float cw2 = (w2 / vC.clip_w) / correction;
+
+                float u = cw0 * t0.x + cw1 * t1.x + cw2 * t2.x;
+                float v = cw0 * t0.y + cw1 * t1.y + cw2 * t2.y;
+
+                if (texture != NULL) {
+                    int u_pixel = (int)(u * texture->width);
+                    int v_pixel = (int)(v * texture->height);
+
+                    u_pixel = fmax(0, fmin(u_pixel, texture->width - 1));
+                    v_pixel = fmax(0, fmin(v_pixel, texture->height - 1));
+
+                    color = texture->data[v_pixel * texture->width + u_pixel];
+                }
 
                 float pixel_depth = w0 * corrected_depth_a + w1 * corrected_depth_b + w2 * corrected_depth_c;
 
